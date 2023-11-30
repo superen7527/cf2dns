@@ -49,7 +49,7 @@ def get_optimization_ip():
         print("CHANGE OPTIMIZATION IP ERROR: " + str(e))
         return None
 
-def change_dns(cloud, line, s_info, c_info, domain, sub_domain):
+def changeDNS(cloud, line, s_info, c_info, domain, sub_domain):
     lines = {"CM": "移动", "CU": "联通", "CT": "电信", "AB": "境外", "DEF": "默认"}
     line = lines[line]
 

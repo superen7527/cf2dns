@@ -56,51 +56,47 @@ def changeDNS(line, s_info, c_info, domain, sub_domain, cloud):
     line = lines[line]
 
     try:
-        create_num = CONFIG["AFFECT_NUM"] - len(s_info)
+        create_num = AFFECT_NUM - len(s_info)
         if create_num == 0:
             for info in s_info:
                 if len(c_info) == 0:
                     break
-                cf_ip = c_info.pop(random.randint(0, len(c_info) - 1))["ip"]
+                cf_ip = c_info.pop(random.randint(0,len(c_info)-1))["ip"]
                 if cf_ip in str(s_info):
                     continue
-                ret = cloud.change_record(domain, info["recordId"], sub_domain, cf_ip, CONFIG["RECORD_TYPE"], line, CONFIG["TTL"])
-                if ret["code"] == 0:
-                    logging.info("成功更新DNS记录——时间:%s, 解析线路=%s, 记录ID=%s, 值=%s" % (time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(time.time() + 8 * 3600)), line, info["recordId"], cf_ip))
-                    successful_domains.add(domain)
+                ret = cloud.change_record(domain, info["recordId"], sub_domain, cf_ip, RECORD_TYPE, line, TTL)
+                if(DNS_SERVER != 1 or ret["code"] == 0):
+                    print("CHANGE DNS SUCCESS: ----Time: " + str(time.strftime("%Y-%m-%d %H:%M:%S", time.localtime())) + "----DOMAIN: " + domain + "----SUBDOMAIN: " + sub_domain + "----RECORDLINE: "+line+"----RECORDID: " + str(info["recordId"]) + "----VALUE: " + cf_ip )
                 else:
-                    logging.error("更新DNS记录失败——时间:%s, 解析线路=%s, 记录ID=%s, 值=%s, 错误信息=%s" % (time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(time.time() + 8 * 3600)), line, info["recordId"], cf_ip, ret["message"]))
+                    print("CHANGE DNS ERROR: ----Time: " + str(time.strftime("%Y-%m-%d %H:%M:%S", time.localtime())) + "----DOMAIN: " + domain + "----SUBDOMAIN: " + sub_domain + "----RECORDLINE: "+line+"----RECORDID: " + str(info["recordId"]) + "----VALUE: " + cf_ip + "----MESSAGE: " + ret["message"] )
         elif create_num > 0:
             for i in range(create_num):
                 if len(c_info) == 0:
                     break
-                cf_ip = c_info.pop(random.randint(0, len(c_info) - 1))["ip"]
+                cf_ip = c_info.pop(random.randint(0,len(c_info)-1))["ip"]
                 if cf_ip in str(s_info):
                     continue
-                ret = cloud.create_record(domain, sub_domain, cf_ip, CONFIG["RECORD_TYPE"], line, CONFIG["TTL"])
-                if ret["code"] == 0:
-                    logging.info("成功创建DNS记录——时间:%s, 解析线路=%s, 值=%s" % (time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(time.time() + 8 * 3600)), line, cf_ip))
-                    successful_domains.add(domain)
+                ret = cloud.create_record(domain, sub_domain, cf_ip, RECORD_TYPE, line, TTL)
+                if(DNS_SERVER != 1 or ret["code"] == 0):
+                    print("CREATE DNS SUCCESS: ----Time: " + str(time.strftime("%Y-%m-%d %H:%M:%S", time.localtime())) + "----DOMAIN: " + domain + "----SUBDOMAIN: " + sub_domain + "----RECORDLINE: "+line+"----VALUE: " + cf_ip )
                 else:
-                    logging.error("创建DNS记录失败——时间:%s, 解析线路=%s, 值=%s, 错误信息=%s" % (time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(time.time() + 8 * 3600)), line, cf_ip, ret["message"]))
+                    print("CREATE DNS ERROR: ----Time: " + str(time.strftime("%Y-%m-%d %H:%M:%S", time.localtime())) + "----DOMAIN: " + domain + "----SUBDOMAIN: " + sub_domain + "----RECORDLINE: "+line+"----RECORDID: " + str(info["recordId"]) + "----VALUE: " + cf_ip + "----MESSAGE: " + ret["message"] )
         else:
             for info in s_info:
                 if create_num == 0 or len(c_info) == 0:
                     break
-                cf_ip = c_info.pop(random.randint(0, len(c_info) - 1))["ip"]
+                cf_ip = c_info.pop(random.randint(0,len(c_info)-1))["ip"]
                 if cf_ip in str(s_info):
                     create_num += 1
                     continue
-                ret = cloud.change_record(domain, info["recordId"], sub_domain, cf_ip, CONFIG["RECORD_TYPE"], line, CONFIG["TTL"])
-                if ret["code"] == 0:
-                    logging.info("成功更新DNS记录——时间:%s, 解析线路=%s, 记录ID=%s, 值=%s" % (time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(time.time() + 8 * 3600)), line, info["recordId"], cf_ip))
-                    successful_domains.add(domain)
+                ret = cloud.change_record(domain, info["recordId"], sub_domain, cf_ip, RECORD_TYPE, line, TTL)
+                if(DNS_SERVER != 1 or ret["code"] == 0):
+                    print("CHANGE DNS SUCCESS: ----Time: " + str(time.strftime("%Y-%m-%d %H:%M:%S", time.localtime())) + "----DOMAIN: " + domain + "----SUBDOMAIN: " + sub_domain + "----RECORDLINE: "+line+"----RECORDID: " + str(info["recordId"]) + "----VALUE: " + cf_ip )
                 else:
-                    logging.error("更新DNS记录失败——时间:%s, 解析线路=%s, 记录ID=%s, 值=%s, 错误信息=%s" % (time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(time.time() + 8 * 3600)), line, info["recordId"], cf_ip, ret["message"]))
+                    print("CHANGE DNS ERROR: ----Time: " + str(time.strftime("%Y-%m-%d %H:%M:%S", time.localtime())) + "----DOMAIN: " + domain + "----SUBDOMAIN: " + sub_domain + "----RECORDLINE: "+line+"----RECORDID: " + str(info["recordId"]) + "----VALUE: " + cf_ip + "----MESSAGE: " + ret["message"] )
                 create_num += 1
     except Exception as e:
-        logging.error("操作DNS记录失败——时间:%s, 错误信息=%s" % (time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(time.time() + 8 * 3600)), str(traceback.print_exc())))
-
+            print("CHANGE DNS ERROR: ----Time: " + str(time.strftime("%Y-%m-%d %H:%M:%S", time.localtime())) + "----MESSAGE: " + str(traceback.print_exc()))
 
 def main(cloud):
     global AFFECT_NUM, RECORD_TYPE

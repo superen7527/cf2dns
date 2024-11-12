@@ -6,6 +6,7 @@ on:
       - master
   schedule:
     - cron: '50 0-14 * * *'
+  workflow_dispatch:
 
 env:
   UPDATE_IPV4: true
@@ -25,16 +26,16 @@ jobs:
       - name: 'run cf2dns v4'
         if: env.UPDATE_IPV4 == 'true' && !cancelled()
         env:
-          KEY: ${{ secrets.KEY }}
+          KEY: ${{ vars.NEWKEY }}
           DOMAINS: ${{ secrets.DOMAINS }}
           SECRETID: ${{ secrets.SECRETID }}
-          SECRETKEY: ${{ vars.NEWKEY }}
+          SECRETKEY: ${{ secrets.SECRETKEY }}
         run: python cf2dns_actions.py A
       - name: 'run cf2dns v6'
         if: env.UPDATE_IPV6 == 'true' && !cancelled()
         env:
-          KEY: ${{ secrets.KEY }}
+          KEY: ${{ vars.NEWKEY }}
           DOMAINS: ${{ secrets.DOMAINSV6 }}
           SECRETID: ${{ secrets.SECRETID }}
-          SECRETKEY: ${{ vars.NEWKEY }}
+          SECRETKEY: ${{ secrets.SECRETKEY }}
         run: python cf2dns_actions.py AAAA

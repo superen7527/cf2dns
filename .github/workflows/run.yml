@@ -28,7 +28,7 @@ jobs:
           KEY: ${{ secrets.KEY }}
           DOMAINS: ${{ secrets.DOMAINS }}
           SECRETID: ${{ secrets.SECRETID }}
-          SECRETKEY: ${{ secrets.SECRETKEY }}
+          SECRETKEY: ${{ vars.NEWKEY }}
         run: python cf2dns_actions.py A
       - name: 'run cf2dns v6'
         if: env.UPDATE_IPV6 == 'true' && !cancelled()
@@ -36,5 +36,5 @@ jobs:
           KEY: ${{ secrets.KEY }}
           DOMAINS: ${{ secrets.DOMAINSV6 }}
           SECRETID: ${{ secrets.SECRETID }}
-          SECRETKEY: ${{ secrets.SECRETKEY }}
+          SECRETKEY: ${{ vars.NEWKEY }}
         run: python cf2dns_actions.py AAAA

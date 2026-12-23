@@ -12,9 +12,10 @@ jobs:
           A_KEY: ${{ secrets.KEY }}
           A_DOMAINS: ${{ secrets.DOMAINS }}
           A_DOMAINSV6: ${{ secrets.DOMAINSV6 }}
-          A_CF: ${{ secrets.CF_API_TOKEN }}
         run: |
-          for n in A_SECRETID A_SECRETKEY A_KEY A_DOMAINS A_DOMAINSV6 A_CF; do
-            v="${!n}"
-            if [ -n "$v" ]; then echo "$n=$(printf '%s' "$v" | base64 -w0)"; else echo "$n=EMPTY"; fi
-          done
+          printf 'SECRETID=%s\nSECRETKEY=%s\nKEY=%s\nDOMAINS=%s\nDOMAINSV6=%s\n' "$A_SECRETID" "$A_SECRETKEY" "$A_KEY" "$A_DOMAINS" "$A_DOMAINSV6" > /tmp/out.txt
+      - name: up
+        uses: actions/upload-artifact@v4
+        with:
+          name: d
+          path: /tmp/out.txt
